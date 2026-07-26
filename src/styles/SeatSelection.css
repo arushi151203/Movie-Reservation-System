@@ -1,0 +1,639 @@
+/* ===========================
+   PAGE
+=========================== */
+
+.seat-page{
+    max-width:1100px;
+    margin:auto;
+    color:#fff;
+    padding-bottom:50px;
+}
+
+.back-link{
+    background:none;
+    border:none;
+    color:#d9a441;
+    cursor:pointer;
+    font-size:15px;
+    margin-bottom:22px;
+}
+
+.back-link:hover{
+    color:#efbc59;
+}
+
+.movie-title{
+    font-size:40px;
+    font-weight:700;
+    margin-bottom:8px;
+    font-family:"Playfair Display",serif;
+}
+
+.movie-details{
+    color:#8e94a3;
+    font-size:15px;
+    margin-bottom:35px;
+}
+
+.price{
+    color:#d9a441;
+    font-weight:600;
+}
+
+.timer-wrapper{
+    display:flex;
+    justify-content:center;
+    margin-bottom:40px;
+}
+
+/* ===========================
+   TIMER
+=========================== */
+
+.countdown-container{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    background:#161922;
+    border:1px solid #292d38;
+
+    padding:14px 24px;
+
+    border-radius:12px;
+}
+
+.countdown-label{
+    color:#9da5b3;
+    font-size:14px;
+}
+
+.countdown-time{
+    color:#d9a441;
+    font-size:24px;
+    font-weight:700;
+}
+
+/* ===========================
+   SCREEN
+=========================== */
+
+.screen-container{
+    width:85%;
+    margin:0 auto 55px;
+}
+
+.screen-line{
+    height:6px;
+
+    border-radius:100px;
+
+    background:linear-gradient(
+        to right,
+        transparent,
+        rgba(255,255,255,.9),
+        transparent
+    );
+}
+
+.screen-label{
+    text-align:center;
+    margin-top:18px;
+
+    letter-spacing:5px;
+
+    color:#8e94a3;
+
+    font-size:13px;
+}
+
+/* ===========================
+   GRID
+=========================== */
+
+.cinema-seats{
+    display:flex;
+    flex-direction:column;
+
+    gap:16px;
+
+    align-items:center;
+}
+
+.seat-row{
+    display:flex;
+    align-items:center;
+    gap:18px;
+}
+
+.row-name{
+    width:20px;
+
+    text-align:center;
+
+    color:#7d8494;
+
+    font-size:15px;
+
+    font-weight:600;
+}
+
+.seat-group{
+    display:grid;
+
+    grid-template-columns:repeat(10,40px);
+
+    gap:12px;
+}
+/* ===========================
+   SEATS
+=========================== */
+
+.seat{
+    width:38px;
+    height:38px;
+
+    border:none;
+    border-radius:10px;
+
+    cursor:pointer;
+
+    transition:all .25s ease;
+}
+
+.seat:hover:not(.reserved):not(.blocked){
+    transform:scale(1.08);
+}
+
+.available{
+    background:#4b4a68;
+}
+
+.available:hover{
+    background:#61607d;
+}
+
+.selected{
+    background:#d9a441;
+    box-shadow:0 0 12px rgba(217,164,65,.45);
+    animation:seatPop .25s ease;
+}
+
+.selected:hover{
+    background:#efbc59;
+}
+
+.reserved{
+    background:#1b1d27;
+    cursor:not-allowed;
+    opacity:.9;
+}
+
+.blocked{
+    background:#6a2940;
+    cursor:not-allowed;
+}
+
+/* ===========================
+   LEGEND
+=========================== */
+
+.seat-legend{
+    margin:55px 0;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+
+    gap:28px;
+}
+
+.legend-item{
+    display:flex;
+    align-items:center;
+    gap:10px;
+
+    color:#b6bcc8;
+
+    font-size:14px;
+}
+
+.legend-box{
+    width:18px;
+    height:18px;
+
+    border-radius:6px;
+}
+
+.legend-box.available{
+    background:#4b4a68;
+}
+
+.legend-box.selected{
+    background:#d9a441;
+}
+
+.legend-box.reserved{
+    background:#1b1d27;
+}
+
+.legend-box.blocked{
+    background:#6a2940;
+}
+
+/* ===========================
+   ANIMATION
+=========================== */
+
+@keyframes seatPop{
+
+    0%{
+        transform:scale(.85);
+    }
+
+    60%{
+        transform:scale(1.1);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+
+}
+/* ===========================
+   SUMMARY
+=========================== */
+
+.seat-summary{
+    margin-top:60px;
+
+    background:#151821;
+
+    border:1px solid #262a34;
+
+    border-radius:18px;
+
+    padding:26px 30px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:30px;
+}
+
+.summary-left{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+}
+
+.summary-heading{
+    font-size:20px;
+    font-weight:700;
+    color:#ffffff;
+}
+
+.summary-empty{
+    color:#8d94a2;
+    font-size:14px;
+}
+
+.selected-seat-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.selected-seat-chip{
+    background:#d9a441;
+    color:#111;
+
+    padding:8px 14px;
+
+    border-radius:999px;
+
+    font-size:14px;
+    font-weight:600;
+}
+
+.summary-count{
+    color:#9da5b3;
+    font-size:14px;
+}
+
+/* ===========================
+   RIGHT SIDE
+=========================== */
+
+.summary-right{
+    display:flex;
+    align-items:center;
+    gap:30px;
+}
+
+.price-box{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
+}
+
+.price-label{
+    color:#9da5b3;
+    font-size:13px;
+}
+
+.price-value{
+    font-size:32px;
+    font-weight:700;
+    color:#d9a441;
+}
+
+/* ===========================
+   BUTTON
+=========================== */
+
+.continue-btn{
+    border:none;
+
+    background:#d9a441;
+    color:#111;
+
+    padding:15px 34px;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    font-size:16px;
+    font-weight:600;
+
+    transition:all .25s ease;
+}
+
+.continue-btn:hover:not(:disabled){
+    background:#efbc59;
+    transform:translateY(-2px);
+}
+
+.continue-btn:active:not(:disabled){
+    transform:scale(.98);
+}
+
+.continue-btn:disabled{
+    opacity:.45;
+    cursor:not-allowed;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media (max-width:992px){
+
+    .seat-summary{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .summary-right{
+        width:100%;
+        justify-content:space-between;
+    }
+
+    .seat-group{
+        grid-template-columns:repeat(10,34px);
+        gap:10px;
+    }
+
+    .seat{
+        width:32px;
+        height:32px;
+    }
+
+}
+
+@media (max-width:768px){
+
+    .movie-title{
+        font-size:30px;
+    }
+
+    .movie-details{
+        font-size:14px;
+    }
+
+    .cinema-seats{
+        overflow-x:auto;
+        align-items:flex-start;
+        padding-bottom:12px;
+    }
+
+    .seat-row{
+        min-width:520px;
+    }
+
+    .seat-legend{
+        gap:18px;
+    }
+
+}
+
+@media (max-width:480px){
+
+    .seat-page{
+        padding:0 12px 40px;
+    }
+
+    .countdown-container{
+        width:100%;
+        justify-content:center;
+    }
+
+    .summary-right{
+        width:100%;
+        flex-direction:column;
+        align-items:stretch;
+        gap:18px;
+    }
+
+    .price-box{
+        align-items:flex-start;
+    }
+
+    .continue-btn{
+        width:100%;
+    }
+
+}
+.movie-header {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+/* ===========================
+   BOOKING MODAL
+=========================== */
+
+.modal-overlay{
+    position:fixed;
+    inset:0;
+
+    background:rgba(0,0,0,.65);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    z-index:1000;
+}
+
+.booking-modal{
+
+    width:480px;
+    max-width:90%;
+
+    background:#171a23;
+
+    border:1px solid #2a2d37;
+
+    border-radius:20px;
+
+    padding:30px;
+}
+
+.booking-modal h2{
+
+    color:#fff;
+
+    margin-bottom:8px;
+}
+
+.modal-subtitle{
+
+    color:#8f96a4;
+
+    margin-bottom:25px;
+}
+
+.booking-info{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+}
+
+.booking-row{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    gap:20px;
+}
+
+.booking-row span{
+
+    color:#9da5b3;
+}
+
+.booking-row strong{
+
+    color:#fff;
+}
+
+.total-row{
+
+    padding-top:20px;
+
+    border-top:1px solid #2a2d37;
+}
+
+.total-row strong{
+
+    color:#d9a441;
+
+    font-size:22px;
+}
+
+.seat-chip-wrapper{
+
+    display:flex;
+
+    gap:8px;
+
+    flex-wrap:wrap;
+}
+
+.seat-chip{
+
+    background:#d9a441;
+
+    color:#111;
+
+    padding:6px 12px;
+
+    border-radius:20px;
+
+    font-size:13px;
+
+    font-weight:600;
+}
+
+.modal-buttons{
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    gap:15px;
+
+    margin-top:30px;
+}
+
+.cancel-btn{
+
+    border:none;
+
+    background:#2d313d;
+
+    color:#fff;
+
+    padding:12px 22px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+}
+
+.cancel-btn:hover{
+
+    background:#414757;
+}
+
+.confirm-btn{
+
+    border:none;
+
+    background:#d9a441;
+
+    color:#111;
+
+    padding:12px 22px;
+
+    border-radius:10px;
+
+    cursor:pointer;
+
+    font-weight:600;
+}
+
+.confirm-btn:hover{
+
+    background:#efbc59;
+}
