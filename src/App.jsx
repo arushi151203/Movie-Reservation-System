@@ -3,6 +3,9 @@ import { AuthProvider } from "./context/AuthContext";
 import Layout from "./components/Layout";
 import AdminLayout from "./components/AdminLayout";
 
+import Theatres from "./pages/admin/Theatres";
+import Showtimes from "./pages/admin/Showtimes";
+
 // --- Replace these with real pages as each branch is built ---
 // Rakesh:            components/SignInModal, components/RegisterModal
 // Lambadi Saikiran:   pages/FilmsPage
@@ -10,7 +13,7 @@ import AdminLayout from "./components/AdminLayout";
 // Sadanand:           pages/SeatSelectionPage
 // Sanika:             pages/OrderSummaryPage, pages/PaymentPage, pages/BookingConfirmedPage
 // Poojitha:           pages/MyBookingsPage
-// Aravind:            pages/admin/AdminTheatres, pages/admin/AdminShowtimes
+// Aravind:            pages/admin/Theatres, pages/admin/Showtimes (COMPLETED)
 // Shyam:              pages/admin/AdminOverview
 
 const Placeholder = ({ label }) => (
@@ -76,8 +79,8 @@ export default function App() {
           >
             <Route index element={<Placeholder label="Admin overview" />} />
             <Route path="movies" element={<Placeholder label="Admin movies" />} />
-            <Route path="theatres" element={<Placeholder label="Admin theatres" />} />
-            <Route path="showtimes" element={<Placeholder label="Admin showtimes" />} />
+            <Route path="theatres" element={<Theatres />} />
+            <Route path="showtimes" element={<Showtimes />} />
           </Route>
 
           <Route
