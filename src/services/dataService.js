@@ -95,7 +95,28 @@ const INITIAL_SHOWTIMES = [
   },
 ];
 
-// Helper to initialize local storage
+// Async fetch from Express API to update local storage
+export async function syncDataFromAPI() {
+  try {
+    const [theatresRes, showtimesRes] = await Promise.all([
+      fetch(`${API_BASE_URL}/theatres`).then((r) => r.json()).catch(() => null),
+      fetch(`${API_BASE_URL}/showtimes`).then((r) => r.json()).catch(() => null),
+    ]);
+
+    if (theatresRes && theatresRes.success && Array.isArray(theatresRes.data) && theatresRes.data.length > 0) {
+      const formatted = theatresRes.data.map((t) => ({ ...t, id: t._id || t.id }));
+      localStorage.setItem(STORAGE_KEYS.THEATRES, JSON.stringify(formatted));
+    }
+    if (showtimesRes && showtimesRes.success && Array.isArray(showtimesRes.data) && showtimesRes.data.length > 0) {
+      const formatted = showtimesRes.data.map((st) => ({ ...st, id: st._id || st.id }));
+      localStorage.setItem(STORAGE_KEYS.SHOWTIMES, JSON.stringify(formatted));
+    }
+  } catch (err) {
+    console.warn("API sync error:", err);
+  }
+}
+
+// Initial local storage setup
 function initStorage() {
   if (!localStorage.getItem(STORAGE_KEYS.THEATRES)) {
     localStorage.setItem(STORAGE_KEYS.THEATRES, JSON.stringify(INITIAL_THEATRES));
@@ -106,6 +127,7 @@ function initStorage() {
   if (!localStorage.getItem(STORAGE_KEYS.MOVIES)) {
     localStorage.setItem(STORAGE_KEYS.MOVIES, JSON.stringify(INITIAL_MOVIES));
   }
+  syncDataFromAPI();
 }
 
 initStorage();
@@ -128,13 +150,13 @@ export const dataService = {
       const theatres = theatresData ? JSON.parse(theatresData) : INITIAL_THEATRES;
       const showtimes = this.getShowtimes();
 
-      // Dynamically calculate active shows & ensure capacity is correct
       return theatres.map((t) => {
-        const activeShowsCount = showtimes.filter((st) => st.theatreId === (t.id || t._id)).length;
+        const id = t.id || t._id;
+        const activeShowsCount = showtimes.filter((st) => st.theatreId === id || st.theatreName === t.name).length;
         const capacity = (Number(t.rows) || 0) * (Number(t.seatsPerRow) || 0);
         return {
           ...t,
-          id: t.id || t._id,
+          id,
           capacity: capacity > 0 ? capacity : t.capacity,
           activeShows: activeShowsCount,
         };
@@ -145,91 +167,83 @@ export const dataService = {
     }
   },
 
-  addTheatre(theatreData) {
-    const theatres = this.getTheatres();
+  async addTheatre(theatreData) {
     const rows = Number(theatreData.rows);
     const seatsPerRow = Number(theatreData.seatsPerRow);
-    const newTheatre = {
-      id: `th-${Date.now()}`,
+    const payload = {
       name: theatreData.name.trim(),
       rows,
       seatsPerRow,
       capacity: rows * seatsPerRow,
       description: theatreData.description ? theatreData.description.trim() : "",
-      activeShows: 0,
     };
 
-    const updated = [newTheatre, ...theatres];
+    try {
+      const res = await fetch(`${API_BASE_URL}/theatres`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const result = await res.json();
+      if (result.success && result.data) {
+        const created = { ...result.data, id: result.data._id || result.data.id };
+        const theatres = this.getTheatres();
+        const updated = [created, ...theatres];
+        localStorage.setItem(STORAGE_KEYS.THEATRES, JSON.stringify(updated));
+        return created;
+      }
+    } catch (err) {
+      console.error("Error calling POST /api/theatres:", err);
+    }
+
+    const fallback = { id: `th-${Date.now()}`, ...payload, activeShows: 0 };
+    const theatres = this.getTheatres();
+    const updated = [fallback, ...theatres];
     localStorage.setItem(STORAGE_KEYS.THEATRES, JSON.stringify(updated));
-
-    // Try posting to Express API asynchronously
-    fetch(`${API_BASE_URL}/theatres`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(theatreData),
-    }).catch(() => {});
-
-    return newTheatre;
+    return fallback;
   },
 
-  updateTheatre(id, theatreData) {
-    const theatres = this.getTheatres();
+  async updateTheatre(id, theatreData) {
     const rows = Number(theatreData.rows);
     const seatsPerRow = Number(theatreData.seatsPerRow);
     const newCapacity = rows * seatsPerRow;
 
-    const updated = theatres.map((t) => {
-      if (t.id === id) {
-        return {
-          ...t,
-          name: theatreData.name.trim(),
-          rows,
-          seatsPerRow,
-          capacity: newCapacity,
-          description: theatreData.description ? theatreData.description.trim() : "",
-        };
-      }
-      return t;
-    });
+    const payload = {
+      name: theatreData.name.trim(),
+      rows,
+      seatsPerRow,
+      capacity: newCapacity,
+      description: theatreData.description ? theatreData.description.trim() : "",
+    };
 
+    try {
+      await fetch(`${API_BASE_URL}/theatres/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+    } catch (err) {
+      console.error("Error calling PUT /api/theatres:", err);
+    }
+
+    const theatres = this.getTheatres();
+    const updated = theatres.map((t) => (t.id === id ? { ...t, ...payload } : t));
     localStorage.setItem(STORAGE_KEYS.THEATRES, JSON.stringify(updated));
-
-    // Also update totalSeats in showtimes assigned to this theatre if capacity changed
-    const showtimes = this.getShowtimes();
-    const updatedShowtimes = showtimes.map((st) => {
-      if (st.theatreId === id) {
-        return {
-          ...st,
-          theatreName: theatreData.name.trim(),
-          totalSeats: newCapacity,
-        };
-      }
-      return st;
-    });
-    localStorage.setItem(STORAGE_KEYS.SHOWTIMES, JSON.stringify(updatedShowtimes));
-
-    // Try updating Express API asynchronously
-    fetch(`${API_BASE_URL}/theatres/${id}`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(theatreData),
-    }).catch(() => {});
-
     return updated.find((t) => t.id === id);
   },
 
-  deleteTheatre(id) {
-    const theatres = this.getTheatres();
-    const updatedTheatres = theatres.filter((t) => t.id !== id);
-    localStorage.setItem(STORAGE_KEYS.THEATRES, JSON.stringify(updatedTheatres));
+  async deleteTheatre(id) {
+    try {
+      await fetch(`${API_BASE_URL}/theatres/${id}`, { method: "DELETE" });
+    } catch (err) {
+      console.error("Error calling DELETE /api/theatres:", err);
+    }
 
-    // Remove associated showtimes
-    const showtimes = this.getShowtimes();
-    const updatedShowtimes = showtimes.filter((st) => st.theatreId !== id);
-    localStorage.setItem(STORAGE_KEYS.SHOWTIMES, JSON.stringify(updatedShowtimes));
+    const theatres = this.getTheatres().filter((t) => t.id !== id);
+    localStorage.setItem(STORAGE_KEYS.THEATRES, JSON.stringify(theatres));
 
-    // Try deleting from Express API asynchronously
-    fetch(`${API_BASE_URL}/theatres/${id}`, { method: "DELETE" }).catch(() => {});
+    const showtimes = this.getShowtimes().filter((st) => st.theatreId !== id);
+    localStorage.setItem(STORAGE_KEYS.SHOWTIMES, JSON.stringify(showtimes));
   },
 
   // --- SHOWTIMES ---
@@ -253,18 +267,16 @@ export const dataService = {
     }
   },
 
-  addShowtime(showtimeData) {
-    const showtimes = this.getShowtimes();
+  async addShowtime(showtimeData) {
     const theatres = this.getTheatres();
     const movies = this.getMovies();
 
-    const theatre = theatres.find((t) => t.id === showtimeData.theatreId);
-    const movie = movies.find((m) => m.id === showtimeData.movieId);
+    const theatre = theatres.find((t) => (t.id || t._id) === showtimeData.theatreId);
+    const movie = movies.find((m) => (m.id || m._id) === showtimeData.movieId);
 
     const totalSeats = theatre ? theatre.capacity : 100;
 
-    const newShowtime = {
-      id: `st-${Date.now()}`,
+    const payload = {
       movieId: showtimeData.movieId,
       movieTitle: movie ? movie.title : showtimeData.movieTitle || "Selected Movie",
       theatreId: showtimeData.theatreId,
@@ -276,64 +288,83 @@ export const dataService = {
       totalSeats,
     };
 
-    const updated = [newShowtime, ...showtimes];
+    try {
+      const res = await fetch(`${API_BASE_URL}/showtimes`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const result = await res.json();
+      if (result.success && result.data) {
+        const savedItem = { ...result.data, id: result.data._id || result.data.id };
+        const showtimes = this.getShowtimes();
+        const updated = [savedItem, ...showtimes];
+        localStorage.setItem(STORAGE_KEYS.SHOWTIMES, JSON.stringify(updated));
+        return savedItem;
+      }
+    } catch (err) {
+      console.error("Error calling POST /api/showtimes:", err);
+    }
+
+    const fallback = { id: `st-${Date.now()}`, ...payload };
+    const showtimes = this.getShowtimes();
+    const updated = [fallback, ...showtimes];
     localStorage.setItem(STORAGE_KEYS.SHOWTIMES, JSON.stringify(updated));
-
-    // Try posting to Express API asynchronously
-    fetch(`${API_BASE_URL}/showtimes`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(newShowtime),
-    }).catch(() => {});
-
-    return newShowtime;
+    return fallback;
   },
 
-  updateShowtime(id, showtimeData) {
-    const showtimes = this.getShowtimes();
+  async updateShowtime(id, showtimeData) {
     const theatres = this.getTheatres();
     const movies = this.getMovies();
 
-    const theatre = theatres.find((t) => t.id === showtimeData.theatreId);
-    const movie = movies.find((m) => m.id === showtimeData.movieId);
+    const theatre = theatres.find((t) => (t.id || t._id) === showtimeData.theatreId);
+    const movie = movies.find((m) => (m.id || m._id) === showtimeData.movieId);
 
+    const payload = {
+      movieId: showtimeData.movieId,
+      movieTitle: movie ? movie.title : showtimeData.movieTitle,
+      theatreId: showtimeData.theatreId,
+      theatreName: theatre ? theatre.name : showtimeData.theatreName,
+      date: showtimeData.date,
+      time: showtimeData.time,
+      price: Number(showtimeData.price),
+      bookedSeats: Number(showtimeData.bookedSeats || 0),
+    };
+
+    try {
+      await fetch(`${API_BASE_URL}/showtimes/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+    } catch (err) {
+      console.error("Error calling PUT /api/showtimes:", err);
+    }
+
+    const showtimes = this.getShowtimes();
     const updated = showtimes.map((st) => {
       if (st.id === id) {
-        const totalSeats = theatre ? theatre.capacity : st.totalSeats;
         return {
           ...st,
-          movieId: showtimeData.movieId,
-          movieTitle: movie ? movie.title : showtimeData.movieTitle || st.movieTitle,
-          theatreId: showtimeData.theatreId,
-          theatreName: theatre ? theatre.name : showtimeData.theatreName || st.theatreName,
-          date: showtimeData.date,
-          time: showtimeData.time,
-          price: Number(showtimeData.price),
-          bookedSeats: Number(showtimeData.bookedSeats ?? st.bookedSeats),
-          totalSeats,
+          ...payload,
+          totalSeats: theatre ? theatre.capacity : st.totalSeats,
         };
       }
       return st;
     });
 
     localStorage.setItem(STORAGE_KEYS.SHOWTIMES, JSON.stringify(updated));
-
-    // Try updating Express API asynchronously
-    fetch(`${API_BASE_URL}/showtimes/${id}`, {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(showtimeData),
-    }).catch(() => {});
-
     return updated.find((st) => st.id === id);
   },
 
-  deleteShowtime(id) {
-    const showtimes = this.getShowtimes();
-    const updated = showtimes.filter((st) => st.id !== id);
-    localStorage.setItem(STORAGE_KEYS.SHOWTIMES, JSON.stringify(updated));
+  async deleteShowtime(id) {
+    try {
+      await fetch(`${API_BASE_URL}/showtimes/${id}`, { method: "DELETE" });
+    } catch (err) {
+      console.error("Error calling DELETE /api/showtimes:", err);
+    }
 
-    // Try deleting from Express API asynchronously
-    fetch(`${API_BASE_URL}/showtimes/${id}`, { method: "DELETE" }).catch(() => {});
+    const showtimes = this.getShowtimes().filter((st) => st.id !== id);
+    localStorage.setItem(STORAGE_KEYS.SHOWTIMES, JSON.stringify(showtimes));
   },
 };
