@@ -4,6 +4,8 @@ import Layout from "./components/Layout";
 import AdminLayout from "./components/AdminLayout";
 
 import SeatSelectionPage from "./pages/SeatSelectionPage";
+import Theatres from "./pages/admin/Theatres";
+import Showtimes from "./pages/admin/Showtimes";
 
 // --- Replace these with real pages as each branch is built ---
 // Rakesh:             components/SignInModal, components/RegisterModal
@@ -11,7 +13,7 @@ import SeatSelectionPage from "./pages/SeatSelectionPage";
 // Ashmita:            pages/FilmDetailPage, pages/admin/AdminMovies
 // Sanika:             pages/OrderSummaryPage, pages/PaymentPage, pages/BookingConfirmedPage
 // Poojitha:           pages/MyBookingsPage
-// Aravind:            pages/admin/AdminTheatres, pages/admin/AdminShowtimes
+// Aravind:            pages/admin/Theatres, pages/admin/Showtimes (COMPLETED)
 // Shyam:              pages/admin/AdminOverview
 
 const Placeholder = ({ label }) => (
@@ -44,7 +46,6 @@ export default function App() {
             }
           />
 
-          {/* ✅ Your Task */}
           <Route
             path="/films/:id/seats"
             element={
@@ -81,25 +82,10 @@ export default function App() {
               </Layout>
             }
           >
-            <Route
-              index
-              element={<Placeholder label="Admin overview" />}
-            />
-
-            <Route
-              path="movies"
-              element={<Placeholder label="Admin movies" />}
-            />
-
-            <Route
-              path="theatres"
-              element={<Placeholder label="Admin theatres" />}
-            />
-
-            <Route
-              path="showtimes"
-              element={<Placeholder label="Admin showtimes" />}
-            />
+            <Route index element={<Placeholder label="Admin overview" />} />
+            <Route path="movies" element={<Placeholder label="Admin movies" />} />
+            <Route path="theatres" element={<Theatres />} />
+            <Route path="showtimes" element={<Showtimes />} />
           </Route>
 
           <Route
