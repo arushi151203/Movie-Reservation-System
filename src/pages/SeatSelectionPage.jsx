@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import movie from "../data/movie";
@@ -7,14 +7,13 @@ import seatsData from "../data/seats";
 import SeatGrid from "../components/seatSelection/SeatGrid";
 import SeatLegend from "../components/seatSelection/SeatLegend";
 import SeatSummary from "../components/seatSelection/SeatSummary";
-import CountdownTimer from "../components/seatSelection/CountdownTimer";
-import BookingConfirmationModal from "../components/seatSelection/BookingConfirmationModal";
 
 import "../styles/SeatSelection.css";
 
 export default function SeatSelectionPage() {
   const navigate = useNavigate();
 
+  // Future: Replace with API response
   const seats = useMemo(() => seatsData, []);
 
   const [selectedSeats, setSelectedSeats] = useState([
@@ -22,8 +21,6 @@ export default function SeatSelectionPage() {
     "D6",
     "C7",
   ]);
-
-  const [showModal, setShowModal] = useState(false);
 
   const handleSeatSelect = (seatId) => {
     const seat = seats.find((s) => s.id === seatId);
@@ -44,46 +41,26 @@ export default function SeatSelectionPage() {
     );
   };
 
-  const handleExpire = useCallback(() => {
-    setSelectedSeats([]);
-  }, []);
-
+  // Dynamic Total Price
   const totalPrice = selectedSeats.length * movie.price;
 
-  // Open Confirmation Popup
+  // Navigate to Checkout (Order Summary)
   const handleContinue = () => {
     if (selectedSeats.length === 0) return;
-    setShowModal(true);
-  };
 
-  // Close Popup
-  const handleCancel = () => {
-    setShowModal(false);
-  };
-
-  // Confirm Booking
-  const handleConfirm = () => {
-    const booking = {
-      id: Date.now(),
-      movie,
-      seats: selectedSeats,
-      totalPrice,
-      bookedAt: new Date().toLocaleString(),
-      status: "Confirmed",
-    };
-
-    // Save booking
-    localStorage.setItem("booking", JSON.stringify(booking));
-
-    setShowModal(false);
-
-    // Navigate
-    navigate("/my-bookings");
+    navigate("/checkout", {
+      state: {
+        movie,
+        selectedSeats,
+        totalPrice,
+      },
+    });
   };
 
   return (
     <div className="seat-page">
 
+      {/* Back Button */}
       <button
         className="back-link"
         onClick={() => navigate(-1)}
@@ -91,6 +68,7 @@ export default function SeatSelectionPage() {
         ← Back
       </button>
 
+      {/* Movie Details */}
       <div className="movie-header">
         <h1 className="movie-title">
           {movie.title}
@@ -116,42 +94,21 @@ export default function SeatSelectionPage() {
         </p>
       </div>
 
-      <div className="timer-wrapper">
-        <CountdownTimer
-          selectedSeats={selectedSeats}
-          onExpire={handleExpire}
-        />
-      </div>
-
-      <div className="screen-container">
-        <div className="screen-line"></div>
-
-        <p className="screen-label">
-          SCREEN
-        </p>
-      </div>
-
+      {/* Seat Grid */}
       <SeatGrid
         seats={seats}
         selectedSeats={selectedSeats}
         onSeatSelect={handleSeatSelect}
       />
 
+      {/* Legend */}
       <SeatLegend />
 
+      {/* Booking Summary */}
       <SeatSummary
         selectedSeats={selectedSeats}
         totalPrice={totalPrice}
         onContinue={handleContinue}
-      />
-
-      <BookingConfirmationModal
-        open={showModal}
-        movie={movie}
-        seats={selectedSeats}
-        totalPrice={totalPrice}
-        onCancel={handleCancel}
-        onConfirm={handleConfirm}
       />
 
     </div>
