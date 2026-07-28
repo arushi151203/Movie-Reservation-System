@@ -3,14 +3,14 @@ import { AuthProvider } from "./context/AuthContext";
 import Layout from "./components/Layout";
 import AdminLayout from "./components/AdminLayout";
 
+import SeatSelectionPage from "./pages/SeatSelectionPage";
 import Theatres from "./pages/admin/Theatres";
 import Showtimes from "./pages/admin/Showtimes";
 
 // --- Replace these with real pages as each branch is built ---
-// Rakesh:            components/SignInModal, components/RegisterModal
+// Rakesh:             components/SignInModal, components/RegisterModal
 // Lambadi Saikiran:   pages/FilmsPage
 // Ashmita:            pages/FilmDetailPage, pages/admin/AdminMovies
-// Sadanand:           pages/SeatSelectionPage
 // Sanika:             pages/OrderSummaryPage, pages/PaymentPage, pages/BookingConfirmedPage
 // Poojitha:           pages/MyBookingsPage
 // Aravind:            pages/admin/Theatres, pages/admin/Showtimes (COMPLETED)
@@ -27,6 +27,7 @@ export default function App() {
     <AuthProvider>
       <BrowserRouter>
         <Routes>
+
           <Route
             path="/films"
             element={
@@ -35,6 +36,7 @@ export default function App() {
               </Layout>
             }
           />
+
           <Route
             path="/films/:id"
             element={
@@ -43,14 +45,16 @@ export default function App() {
               </Layout>
             }
           />
+
           <Route
             path="/films/:id/seats"
             element={
               <Layout>
-                <Placeholder label="Seat selection" />
+                <SeatSelectionPage />
               </Layout>
             }
           />
+
           <Route
             path="/checkout"
             element={
@@ -59,6 +63,7 @@ export default function App() {
               </Layout>
             }
           />
+
           <Route
             path="/my-bookings"
             element={
@@ -68,7 +73,7 @@ export default function App() {
             }
           />
 
-          {/* Admin routes — nested under AdminLayout's sidebar/tabs */}
+          {/* Admin Routes */}
           <Route
             path="/admin"
             element={
@@ -91,6 +96,7 @@ export default function App() {
               </Layout>
             }
           />
+
         </Routes>
       </BrowserRouter>
     </AuthProvider>
