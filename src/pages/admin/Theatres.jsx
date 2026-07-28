@@ -12,7 +12,8 @@ export default function Theatres() {
   const [editingTheatre, setEditingTheatre] = useState(null);
   const [deletingTheatre, setDeletingTheatre] = useState(null);
 
-  const refreshTheatres = () => {
+  const refreshTheatres = async () => {
+    await dataService.syncDataFromAPI?.();
     const list = dataService.getTheatres();
     setTheatres(list);
   };
@@ -21,19 +22,19 @@ export default function Theatres() {
     refreshTheatres();
   }, []);
 
-  const handleAddTheatre = (data) => {
-    dataService.addTheatre(data);
+  const handleAddTheatre = async (data) => {
+    await dataService.addTheatre(data);
     refreshTheatres();
   };
 
-  const handleUpdateTheatre = (id, data) => {
-    dataService.updateTheatre(id, data);
+  const handleUpdateTheatre = async (id, data) => {
+    await dataService.updateTheatre(id, data);
     refreshTheatres();
   };
 
-  const handleDeleteConfirm = () => {
+  const handleDeleteConfirm = async () => {
     if (deletingTheatre) {
-      dataService.deleteTheatre(deletingTheatre.id);
+      await dataService.deleteTheatre(deletingTheatre.id);
       setDeletingTheatre(null);
       refreshTheatres();
     }

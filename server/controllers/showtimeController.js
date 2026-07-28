@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 import Showtime from "../models/Showtime.js";
 import Theatre from "../models/Theatre.js";
 
@@ -40,25 +41,32 @@ export const getShowtimeById = async (req, res) => {
 // @access  Admin
 export const createShowtime = async (req, res) => {
   try {
-    const { movieId, movieTitle, theatreId, theatreName, date, time, price } = req.body;
+    const { movieId, movieTitle, theatreId, theatreName, date, time, price, bookedSeats, totalSeats } = req.body;
 
-    const theatre = await Theatre.findById(theatreId);
-    const totalSeats = theatre ? theatre.capacity : 100;
+    let theatre = null;
+    if (theatreId && mongoose.Types.ObjectId.isValid(theatreId)) {
+      theatre = await Theatre.findById(theatreId);
+    } else if (theatreName) {
+      theatre = await Theatre.findOne({ name: theatreName });
+    }
+
+    const calculatedTotalSeats = theatre ? theatre.capacity : (Number(totalSeats) || 100);
 
     const showtime = await Showtime.create({
-      movieId,
-      movieTitle,
-      theatreId,
-      theatreName: theatre ? theatre.name : theatreName,
+      movieId: movieId || new mongoose.Types.ObjectId(),
+      movieTitle: movieTitle || "Sample Movie",
+      theatreId: theatre ? theatre._id : (theatreId || new mongoose.Types.ObjectId()),
+      theatreName: theatre ? theatre.name : (theatreName || "General Theatre"),
       date,
       time,
       price: Number(price),
-      totalSeats,
-      bookedSeats: 0,
+      totalSeats: calculatedTotalSeats,
+      bookedSeats: Number(bookedSeats || 0),
     });
 
     res.status(201).json({ success: true, data: showtime });
   } catch (error) {
+    console.error("Error creating showtime:", error);
     res.status(400).json({ success: false, message: error.message });
   }
 };
@@ -68,19 +76,26 @@ export const createShowtime = async (req, res) => {
 // @access  Admin
 export const updateShowtime = async (req, res) => {
   try {
-    const { movieId, movieTitle, theatreId, date, time, price } = req.body;
+    const { movieId, movieTitle, theatreId, theatreName, date, time, price, bookedSeats } = req.body;
 
     let updateData = { movieId, movieTitle, theatreId, date, time, price: Number(price) };
+    if (bookedSeats !== undefined) updateData.bookedSeats = Number(bookedSeats);
 
-    if (theatreId) {
+    if (theatreId && mongoose.Types.ObjectId.isValid(theatreId)) {
       const theatre = await Theatre.findById(theatreId);
       if (theatre) {
         updateData.theatreName = theatre.name;
         updateData.totalSeats = theatre.capacity;
       }
+    } else if (theatreName) {
+      updateData.theatreName = theatreName;
     }
 
-    const showtime = await Showtime.findByIdAndUpdate(req.params.id, updateData, {
+    const filter = mongoose.Types.ObjectId.isValid(req.params.id)
+      ? { _id: req.params.id }
+      : { id: req.params.id };
+
+    const showtime = await Showtime.findOneAndUpdate(filter, updateData, {
       new: true,
       runValidators: true,
     });
@@ -100,7 +115,11 @@ export const updateShowtime = async (req, res) => {
 // @access  Admin
 export const deleteShowtime = async (req, res) => {
   try {
-    const showtime = await Showtime.findByIdAndDelete(req.params.id);
+    const filter = mongoose.Types.ObjectId.isValid(req.params.id)
+      ? { _id: req.params.id }
+      : { id: req.params.id };
+
+    const showtime = await Showtime.findOneAndDelete(filter);
     if (!showtime) {
       return res.status(404).json({ success: false, message: "Showtime not found" });
     }

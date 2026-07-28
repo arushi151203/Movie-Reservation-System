@@ -3,8 +3,7 @@ import mongoose from "mongoose";
 const showtimeSchema = new mongoose.Schema(
   {
     movieId: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "Movie",
+      type: mongoose.Schema.Types.Mixed,
       required: [true, "Movie is required"],
     },
     movieTitle: {
@@ -12,8 +11,7 @@ const showtimeSchema = new mongoose.Schema(
       required: true,
     },
     theatreId: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "Theatre",
+      type: mongoose.Schema.Types.Mixed,
       required: [true, "Theatre is required"],
     },
     theatreName: {

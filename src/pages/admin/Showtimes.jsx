@@ -21,7 +21,8 @@ export default function Showtimes() {
   const [editingShowtime, setEditingShowtime] = useState(null);
   const [deletingShowtime, setDeletingShowtime] = useState(null);
 
-  const refreshData = () => {
+  const refreshData = async () => {
+    await dataService.syncDataFromAPI?.();
     const sList = dataService.getShowtimes();
     const tList = dataService.getTheatres();
     const mList = dataService.getMovies();
@@ -34,19 +35,19 @@ export default function Showtimes() {
     refreshData();
   }, []);
 
-  const handleAddShowtime = (data) => {
-    dataService.addShowtime(data);
+  const handleAddShowtime = async (data) => {
+    await dataService.addShowtime(data);
     refreshData();
   };
 
-  const handleUpdateShowtime = (id, data) => {
-    dataService.updateShowtime(id, data);
+  const handleUpdateShowtime = async (id, data) => {
+    await dataService.updateShowtime(id, data);
     refreshData();
   };
 
-  const handleDeleteConfirm = () => {
+  const handleDeleteConfirm = async () => {
     if (deletingShowtime) {
-      dataService.deleteShowtime(deletingShowtime.id);
+      await dataService.deleteShowtime(deletingShowtime.id);
       setDeletingShowtime(null);
       refreshData();
     }
