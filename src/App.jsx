@@ -2,6 +2,8 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 import Layout from "./components/Layout";
 import AdminLayout from "./components/AdminLayout";
+import FilmDetailPage from "./pages/FilmDetailsPage";
+import AdminMovies from "./admin/AdminMovies";
 
 // --- Replace these with real pages as each branch is built ---
 // Rakesh:            components/SignInModal, components/RegisterModal
@@ -36,7 +38,7 @@ export default function App() {
             path="/films/:id"
             element={
               <Layout>
-                <Placeholder label="Film detail + showtimes" />
+                <FilmDetailPage />
               </Layout>
             }
           />
@@ -75,7 +77,7 @@ export default function App() {
             }
           >
             <Route index element={<Placeholder label="Admin overview" />} />
-            <Route path="movies" element={<Placeholder label="Admin movies" />} />
+            <Route path="movies" element={<AdminMovies />} />
             <Route path="theatres" element={<Placeholder label="Admin theatres" />} />
             <Route path="showtimes" element={<Placeholder label="Admin showtimes" />} />
           </Route>
