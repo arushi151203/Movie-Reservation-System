@@ -45,6 +45,8 @@ const [movieGenre, setMovieGenre] = useState("");
 const [movieDuration, setMovieDuration] = useState("");
 const [search, setSearch] = 
 useState("");
+const [showModal,setShowModal] =
+useState(false);
 const navigate = useNavigate();
   return (
     <div className="admin-page">
@@ -57,7 +59,7 @@ const navigate = useNavigate();
 
         <button
   className="add-btn"
-  onClick={() => setShowAddMovie(true)}
+  onClick={() => setShowModal(true)}
 >
   + Add Film
 </button>
@@ -247,6 +249,128 @@ const navigate = useNavigate();
 )}
 
       </div>
+      {showModal && (
+  <div className="modal-overlay">
+    <div className="movie-modal">
+
+      <div className="modal-header">
+        <h2>Add New Film</h2>
+        <button
+          className="close-btn"
+          onClick={() => setShowModal(false)}
+        >
+          ✕
+        </button>
+      </div>
+
+      <div className="form-group">
+        <label>Movie Title</label>
+        <input
+          type="text"
+          placeholder="Enter movie title"
+          value={movieTitle}
+          onChange={(e) => setMovieTitle(e.target.value)}
+        />
+      </div>
+
+      <div className="form-row">
+
+        <div className="form-group">
+          <label>Genre</label>
+          <select
+            value={movieGenre}
+            onChange={(e) => setMovieGenre(e.target.value)}
+          >
+            <option value="">Select Genre</option>
+            <option>Sci-Fi</option>
+            <option>Action</option>
+            <option>Drama</option>
+            <option>Comedy</option>
+            <option>Thriller</option>
+          </select>
+        </div>
+
+        <div className="form-group">
+          <label>Rating</label>
+          <select>
+            <option>PG</option>
+            <option>PG-13</option>
+            <option>R</option>
+            <option>UA</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div className="form-row">
+
+        <div className="form-group">
+          <label>Duration</label>
+          <input
+            type="text"
+            placeholder="120 min"
+            value={movieDuration}
+            onChange={(e) => setMovieDuration(e.target.value)}
+          />
+        </div>
+
+        <div className="form-group">
+          <label>Shows</label>
+          <input
+            type="number"
+            placeholder="8"
+          />
+        </div>
+
+      </div>
+
+      <div className="form-group">
+        <label>Poster URL</label>
+        <input
+          type="text"
+          placeholder="https://..."
+        />
+      </div>
+
+      <div className="modal-buttons">
+
+        <button
+          className="cancel-btn"
+          onClick={() => setShowModal(false)}
+        >
+          Cancel
+        </button>
+
+        <button
+          className="save-btn"
+          onClick={() => {
+            const newMovie = {
+              id: Date.now(),
+              title: movieTitle,
+              genre: movieGenre,
+              duration: movieDuration,
+              rating: "PG",
+              shows: 8,
+              poster: "https://picsum.photos/80/110?random=" + Date.now(),
+            };
+
+            setMovies([...movies, newMovie]);
+
+            setMovieTitle("");
+            setMovieGenre("");
+            setMovieDuration("");
+
+            setShowModal(false);
+          }}
+        >
+          Save Film
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+)}
 
     </div>
   );
