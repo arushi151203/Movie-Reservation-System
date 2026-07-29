@@ -87,9 +87,6 @@ export default function App() {
             <Route index element={<Placeholder label="Admin overview" />} />
 
             <Route path="movies" element={<AdminMovies />} />
-            <Route path="theatres" element={<Placeholder label="Admin theatres" />} />
-            <Route path="showtimes" element={<Placeholder label="Admin showtimes" />} />
-            <Route path="movies" element={<Placeholder label="Admin movies" />} />
             <Route path="theatres" element={<Theatres />} />
             <Route path="showtimes" element={<Showtimes />} />
           </Route>
