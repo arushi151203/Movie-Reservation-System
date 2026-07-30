@@ -1,0 +1,572 @@
+/* =========================================
+   CINÉVAULT AUTHENTICATION
+   PART 1
+=========================================*/
+
+*{
+    box-sizing:border-box;
+}
+
+.auth-overlay{
+
+    position:fixed;
+    inset:0;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+    linear-gradient(
+        rgba(6,8,14,.80),
+        rgba(6,8,14,.85)
+    ),
+    url("../assets/auth-bg.jpg");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    backdrop-filter:blur(8px);
+
+    animation:fadeIn .35s ease;
+
+    z-index:9999;
+
+}
+
+.auth-card{
+
+    width:430px;
+    max-width:95%;
+
+    padding:38px;
+
+    border-radius:24px;
+
+    background:rgba(21,22,31,.82);
+
+    backdrop-filter:blur(22px);
+
+    border:1px solid rgba(255,255,255,.08);
+
+    box-shadow:
+
+    0 30px 80px rgba(0,0,0,.65),
+
+    0 0 1px rgba(255,255,255,.15);
+
+    color:white;
+
+    animation:popup .35s ease;
+
+}
+
+.auth-title{
+
+    font-size:58px;
+
+    font-family:Georgia,"Times New Roman",serif;
+
+    margin-bottom:28px;
+
+    color:white;
+
+    line-height:1;
+
+}
+
+.auth-tabs{
+
+    display:flex;
+
+    overflow:hidden;
+
+    border-radius:14px;
+
+    margin-bottom:30px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+}
+
+.auth-tab{
+
+    flex:1;
+
+    height:52px;
+
+    border:none;
+
+    background:#202332;
+
+    color:#9ea4b6;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.auth-tab:hover{
+
+    color:white;
+
+}
+
+.auth-tab.active{
+
+    background:#D8A52A;
+
+    color:#111;
+
+}
+
+.auth-label{
+
+    display:block;
+
+    font-size:13px;
+
+    letter-spacing:2px;
+
+    color:#9ca2b3;
+
+    margin-bottom:8px;
+
+    text-transform:uppercase;
+
+}
+
+.auth-input{
+
+    width:100%;
+
+    height:56px;
+
+    border-radius:14px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    background:rgba(255,255,255,.03);
+
+    color:white;
+
+    padding:0 18px;
+
+    font-size:16px;
+
+    margin-bottom:22px;
+
+    outline:none;
+
+    transition:.25s;
+
+}
+
+.auth-input::placeholder{
+
+    color:#70778f;
+
+}
+
+.auth-input:focus{
+
+    border-color:#D8A52A;
+
+    box-shadow:
+
+    0 0 0 3px rgba(216,165,42,.18);
+
+}
+/* =========================================
+   DEMO ACCOUNT BOX
+=========================================*/
+
+.demo-box{
+
+    background:rgba(216,165,42,.08);
+
+    border:1px solid rgba(216,165,42,.30);
+
+    border-radius:16px;
+
+    padding:18px;
+
+    margin-bottom:24px;
+
+}
+
+.demo-title{
+
+    color:#D8A52A;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    margin-bottom:14px;
+
+}
+
+.demo-link{
+
+    width:100%;
+
+    background:none;
+
+    border:none;
+
+    color:#d7def4;
+
+    text-align:left;
+
+    cursor:pointer;
+
+    padding:8px 0;
+
+    font-size:15px;
+
+    transition:.25s;
+
+}
+
+.demo-link:hover{
+
+    color:white;
+
+    padding-left:8px;
+
+}
+
+/* =========================================
+   ROLE BUTTONS
+=========================================*/
+
+.role-group{
+
+    display:flex;
+
+    gap:12px;
+
+    margin-bottom:26px;
+
+}
+
+.role-btn{
+
+    flex:1;
+
+    height:52px;
+
+    border-radius:14px;
+
+    border:1px solid rgba(255,255,255,.08);
+
+    background:#232637;
+
+    color:#c9cfe3;
+
+    cursor:pointer;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    transition:.25s;
+
+}
+
+.role-btn:hover{
+
+    border-color:#D8A52A;
+
+}
+
+.role-btn.active{
+
+    background:#D8A52A;
+
+    color:#111;
+
+}
+
+/* =========================================
+   SUBMIT BUTTON
+=========================================*/
+
+.auth-submit{
+
+    width:100%;
+
+    height:58px;
+
+    border:none;
+
+    border-radius:14px;
+
+    background:#D8A52A;
+
+    color:#111;
+
+    font-size:26px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.auth-submit:hover{
+
+    transform:translateY(-3px);
+
+    box-shadow:
+
+    0 18px 35px rgba(216,165,42,.35);
+
+}
+
+/* =========================================
+   CANCEL BUTTON
+=========================================*/
+
+.auth-cancel{
+
+    display:block;
+
+    margin:20px auto 0;
+
+    background:none;
+
+    border:none;
+
+    color:#b6bdd3;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    transition:.25s;
+
+}
+
+.auth-cancel:hover{
+
+    color:white;
+
+}
+
+/* =========================================
+   SMALL TEXT
+=========================================*/
+
+.auth-small{
+
+    color:#8f96ab;
+
+    font-size:14px;
+
+    text-align:center;
+
+    margin-top:20px;
+
+}
+
+.auth-small button{
+
+    background:none;
+
+    border:none;
+
+    color:#D8A52A;
+
+    cursor:pointer;
+
+    font-weight:600;
+
+    margin-left:4px;
+
+}
+/* =========================================
+   PART 3 - PREMIUM FINISH
+=========================================*/
+
+/* Divider */
+
+.auth-divider {
+  display: flex;
+  align-items: center;
+  margin: 24px 0;
+  color: #7c8498;
+  font-size: 13px;
+}
+
+.auth-divider::before,
+.auth-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(255,255,255,.08);
+}
+
+.auth-divider span {
+  margin: 0 14px;
+}
+
+/* Links */
+
+.auth-link {
+  color: #D8A52A;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.auth-link:hover {
+  color: #f0c04a;
+}
+
+/* Input Icons (optional) */
+
+.input-group {
+  position: relative;
+}
+
+.input-group .auth-input {
+  padding-left: 18px;
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #666;
+}
+
+/* Animations */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes popup {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Responsive */
+
+@media (max-width:768px){
+
+.auth-card{
+
+    width:92%;
+
+    padding:28px;
+
+}
+
+.auth-title{
+
+    font-size:46px;
+
+}
+
+.auth-submit{
+
+    font-size:22px;
+
+}
+
+}
+
+@media(max-width:480px){
+
+.auth-title{
+
+    font-size:38px;
+
+}
+
+.auth-tab{
+
+    font-size:14px;
+
+}
+
+.auth-input{
+
+    height:52px;
+
+}
+
+.auth-submit{
+
+    height:54px;
+
+    font-size:20px;
+
+}
+
+.role-group{
+
+    flex-direction:column;
+
+}
+
+}
+
+/* Hover Effects */
+
+.auth-card:hover{
+
+    box-shadow:
+
+        0 40px 90px rgba(0,0,0,.70);
+
+}
+
+/* Focus */
+
+button:focus,
+input:focus{
+
+    outline:none;
+
+}
+
+/* Selection */
+
+::selection{
+
+    background:#D8A52A;
+
+    color:#111;
+
+}

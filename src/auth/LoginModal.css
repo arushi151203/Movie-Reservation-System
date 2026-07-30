@@ -1,0 +1,67 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal {
+  width: 420px;
+  background: #111318;
+  border: 1px solid #2b2f36;
+  border-radius: 16px;
+  padding: 30px;
+  color: white;
+}
+
+.modal h2 {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.modal input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: 1px solid #2b2f36;
+  background: #1a1d24;
+  color: white;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.modal-buttons button {
+  flex: 1;
+}
+
+.demo-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.demo-buttons button {
+  flex: 1;
+}
+
+.modal button {
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #d4a72c;
+  color: black;
+  font-weight: 600;
+}
+
+.modal button:hover {
+  opacity: 0.9;
+}
