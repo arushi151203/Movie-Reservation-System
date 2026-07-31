@@ -1,32 +1,23 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import "./FilmDetailsPage.css";
 import { useState } from "react";
+import movies from "../data/movies";
 
 export default function FilmDetailsPage() {
-  const [selectedTime, setSelectedTime] =
-  useState("");
+  const [selectedTime, setSelectedTime] = useState("");
   const navigate = useNavigate();
-  const movie = {
-    title: "Neon Frontier",
-    poster: "https://picsum.photos/350/500?random=10",
-    rating: "PG-13",
-    genre: "Sci-Fi",
-    duration: "142 min",
-    director: "Yuki Tanaka",
-    cast: [
-      "Emma Stone",
-      "Ryan Gosling",
-      "Zendaya",
-      "Chris Evans",
-    ],
-    synopsis:
-      "In a futuristic world where technology controls every aspect of life, a young explorer uncovers a secret that could change humanity forever.",
-    showtimes: {
-      Today: ["10:00 AM", "1:30 PM", "5:00 PM", "8:30 PM"],
-      Tomorrow: ["11:00 AM", "2:30 PM", "6:00 PM"],
-    },
-  };
+  const { id } = useParams();
 
+  const movie = movies.find((m) => m.id === Number(id));
+
+  if (!movie) {
+    return (
+      <div className="movie-detail">
+        <h2>Movie not found</h2>
+        <p>We couldn't find that movie. It may have been removed.</p>
+      </div>
+    );
+  }
 
   return (
     <div className="movie-detail">
@@ -78,12 +69,12 @@ export default function FilmDetailsPage() {
 
               {times.map((time) => (
                 <button
-  key={time}
-  className={selectedTime === time ? "selected-time" : ""}
-  onClick={() => setSelectedTime(time)}
->
-  {time}
-</button>
+                  key={time}
+                  className={selectedTime === time ? "selected-time" : ""}
+                  onClick={() => setSelectedTime(time)}
+                >
+                  {time}
+                </button>
               ))}
 
             </div>
@@ -91,16 +82,14 @@ export default function FilmDetailsPage() {
           </div>
         ))}
         <div className="booking-section">
-  <button
-    className="book-btn"
-    disabled={!selectedTime}
-    onClick={() =>
-  navigate("/films/1/seats")
-}
-  >
-    Book Tickets
-  </button>
-</div>
+          <button
+            className="book-btn"
+            disabled={!selectedTime}
+            onClick={() => navigate(`/films/${movie.id}/seats`)}
+          >
+            Book Tickets
+          </button>
+        </div>
 
       </div>
 

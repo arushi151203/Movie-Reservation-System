@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
-import movie from "../data/movie";
+import movies from "../data/movies";
 import seatsData from "../data/seats";
 
 import SeatGrid from "../components/seatSelection/SeatGrid";
@@ -12,6 +12,8 @@ import "../styles/SeatSelection.css";
 
 export default function SeatSelectionPage() {
   const navigate = useNavigate();
+  const { id } = useParams();
+  const movie = movies.find((m) => m.id === Number(id)) || movies[0];
 
   // Future: Replace with API response
   const seats = useMemo(() => seatsData, []);
