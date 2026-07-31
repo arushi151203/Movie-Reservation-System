@@ -1,1 +1,107 @@
+.booking-card{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
 
+    background:#151621;
+    border:1px solid #2b2c40;
+    border-radius:14px;
+
+    padding:16px 20px;
+
+    margin-bottom:16px;
+}
+.movie-poster{
+
+    width:68px;
+
+    height:98px;
+}
+
+.booking-left{
+    display:flex;
+    align-items:center;
+    gap:16px;
+}
+
+.movie-title{
+
+    font-size:22px;
+}
+
+.movie-info{
+
+    font-size:14px;
+
+    margin-top:6px;
+}
+
+.seat-info{
+
+    font-size:14px;
+
+    margin-top:5px;
+}
+
+.booking-footer{
+
+    margin-top:12px;
+
+    gap:12px;
+}
+
+.status{
+    padding:6px 12px;
+    border-radius:6px;
+    font-size:12px;
+    font-weight:600;
+}
+
+.confirmed{
+    background:#123d24;
+    color:#43d87c;
+}
+
+.cancelled{
+    background:#451818;
+    color:#ff6464;
+}
+
+.booking-code{
+
+    font-size:14px;
+}
+
+.price{
+
+    font-size:28px;
+}
+
+.cancel-link{
+    background:none;
+    border:none;
+    color:#8083aa;
+    cursor:pointer;
+    font-size:14px;
+    transition:.3s;
+}
+
+.cancel-link:hover:not(:disabled){
+    color:#d4a73b;
+}
+
+.cancel-link:disabled{
+    color:#ff6464;
+    cursor:not-allowed;
+    opacity:.8;
+}
+.booking-right{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
+    gap:12px;
+}
+.booking-list{
+
+    gap:16px;
+}
