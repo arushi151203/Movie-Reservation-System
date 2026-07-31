@@ -1,7 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap");
 @import "tailwindcss";
 
-theme {
+@theme {
   --color-cine-bg: #0b0d12;
   --color-cine-panel: #12141c;
   --color-cine-border: #232631;

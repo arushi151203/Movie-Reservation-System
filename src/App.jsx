@@ -10,6 +10,7 @@ import FilmDetailPage from "./pages/FilmDetailsPage";
 import AdminMovies from "./Admin/AdminMovies";
 
 import MemberPage from "./pages/MemberPage";
+import MyBookings from "./pages/MyBookings/MyBookings";
 import SeatSelectionPage from "./pages/SeatSelectionPage";
 
 import Theatres from "./pages/admin/Theatres";
@@ -26,14 +27,6 @@ const AdminOverview = () => (
     <p>Welcome Administrator.</p>
 
     <p>Dashboard statistics are shown above.</p>
-  </div>
-);
-
-const MyBookings = () => (
-  <div>
-    <h2 className="text-2xl font-bold">
-      My Bookings
-    </h2>
   </div>
 );
 

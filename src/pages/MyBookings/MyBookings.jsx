@@ -3,11 +3,7 @@ import { Toaster, toast } from "react-hot-toast";
 
 import BookingCard from "../../components/BookingCard/BookingCard";
 import CancelDialog from "../../components/CancelDialog/CancelDialog";
-import dummyBookings from "../../../../client/src/data/dummyBookings";
-import {
-  getMyBookings,
-  cancelBooking,
-} from "../../../../client/src/services/bookingService";
+import dummyBookings from "../../data/dummyBookings";
 
 import "./MyBookings.css";
 
