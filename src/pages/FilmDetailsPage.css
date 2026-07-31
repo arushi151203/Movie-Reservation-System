@@ -1,0 +1,107 @@
+.movie-detail {
+  min-height: 100vh;
+  background: #0f172a;
+  color: white;
+  padding: 40px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.movie-top {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+.movie-poster {
+  width: 320px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.5);
+}
+
+.movie-info {
+  flex: 1;
+}
+
+.movie-info h1 {
+  font-size: 42px;
+  margin-bottom: 20px;
+}
+
+.badges {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.badges span {
+  background: #fbbf24;
+  color: #111827;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.movie-info h3 {
+  margin-top: 25px;
+  margin-bottom: 10px;
+  color: #fbbf24;
+}
+
+.movie-info p {
+  color: #cbd5e1;
+  line-height: 1.8;
+}
+
+.showtimes {
+  margin-top: 50px;
+}
+
+.showtimes h2 {
+  margin-bottom: 25px;
+}
+
+.time-list {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin: 15px 0 30px;
+}
+
+.time-list button {
+  background: #fbbf24;
+  color: black;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.time-list button:hover {
+  background: #f59e0b;
+}
+.selected-time {
+  background: #22c55e !important;
+  color: white !important;
+}
+
+.booking-section {
+  margin-top: 40px;
+}
+
+.book-btn {
+  background: #fbbf24;
+  color: black;
+  border: none;
+  padding: 15px 30px;
+  font-size: 16px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.book-btn:disabled {
+  background: gray;
+  cursor: not-allowed;
+}

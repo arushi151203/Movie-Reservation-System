@@ -6,6 +6,8 @@ import RoleRoute from "./auth/RoleRoute";
 
 import Layout from "./components/Layout";
 import AdminLayout from "./components/AdminLayout";
+import FilmDetailPage from "./pages/FilmDetailsPage";
+import AdminMovies from "./Admin/AdminMovies";
 
 import MemberPage from "./pages/MemberPage";
 import SeatSelectionPage from "./pages/SeatSelectionPage";
@@ -27,16 +29,6 @@ const AdminOverview = () => (
   </div>
 );
 
-const AdminMovies = () => (
-  <div>
-    <h2 className="text-2xl font-bold mb-4">
-      Movies
-    </h2>
-
-    <p>Movie Management Page</p>
-  </div>
-);
-
 const MyBookings = () => (
   <div>
     <h2 className="text-2xl font-bold">
@@ -49,14 +41,6 @@ const Checkout = () => (
   <div>
     <h2 className="text-2xl font-bold">
       Checkout
-    </h2>
-  </div>
-);
-
-const FilmDetails = () => (
-  <div>
-    <h2 className="text-2xl font-bold">
-      Film Details
     </h2>
   </div>
 );
@@ -108,7 +92,7 @@ export default function App() {
             element={
               <ProtectedRoute>
                 <Layout>
-                  <FilmDetails />
+                  <FilmDetailPage />
                 </Layout>
               </ProtectedRoute>
             }

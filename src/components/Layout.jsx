@@ -9,14 +9,9 @@ export default function Layout({ children }) {
 
   return (
     <div className="min-h-screen bg-cine-bg">
+      <Topbar onSignInClick={() => setShowLogin(true)} />
 
-      <Topbar
-        onSignInClick={() => setShowLogin(true)}
-      />
-
-      <main className="mx-auto max-w-7xl px-8 py-10">
-        {children}
-      </main>
+      <main className="mx-auto max-w-7xl px-8 py-10">{children}</main>
 
       {showLogin && (
         <LoginModal
@@ -37,7 +32,6 @@ export default function Layout({ children }) {
           }}
         />
       )}
-
     </div>
   );
 }

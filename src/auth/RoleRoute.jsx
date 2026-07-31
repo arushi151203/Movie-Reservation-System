@@ -5,7 +5,11 @@ export default function RoleRoute({
   role,
   children,
 }) {
-  const { user } = useAuth();
+  const { user, loading } = useAuth();
+
+  if (loading) {
+    return null; // or a spinner, if you want a loading UI here
+  }
 
   if (!user) {
     return <Navigate to="/" replace />;
