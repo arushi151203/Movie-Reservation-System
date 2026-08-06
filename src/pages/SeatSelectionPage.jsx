@@ -48,14 +48,14 @@ export default function SeatSelectionPage() {
   const handleContinue = () => {
     if (selectedSeats.length === 0) return;
 
-    navigate("/checkout", {
+    navigate("/order-summary/123", {
       state: {
         movie,
         selectedSeats,
         totalPrice,
       },
     });
-  };
+  }; 
 
   return (
     <div className="seat-page">

@@ -6,6 +6,9 @@ import AdminLayout from "./components/AdminLayout";
 import SeatSelectionPage from "./pages/SeatSelectionPage";
 import Theatres from "./pages/admin/Theatres";
 import Showtimes from "./pages/admin/Showtimes";
+import PaymentPage from "./pages/PaymentPage";
+import OrderSummaryPage from "./pages/OrderSummaryPage";
+import BookingConfirmedPage from "./pages/BookingConfirmedPage";
 
 // --- Replace these with real pages as each branch is built ---
 // Rakesh:             components/SignInModal, components/RegisterModal
@@ -56,10 +59,28 @@ export default function App() {
           />
 
           <Route
-            path="/checkout"
+            path="/order-summary/:bookingId"
             element={
               <Layout>
-                <Placeholder label="Order summary + payment" />
+                <OrderSummaryPage />
+              </Layout>
+            }
+          />
+
+          <Route
+            path="/payment/:bookingId"
+            element={
+              <Layout>
+                <PaymentPage />
+              </Layout>
+            }
+          />
+
+          <Route
+            path="/booking-confirmed/:bookingId"
+            element={
+              <Layout>
+                <BookingConfirmedPage />
               </Layout>
             }
           />
