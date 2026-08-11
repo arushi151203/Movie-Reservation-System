@@ -1,0 +1,38 @@
+export const movies = [
+  {
+    id: 1,
+    title: "Avengers: Endgame",
+    genre: "Action",
+    duration: "3h 2m",
+    language: "English",
+    status: "Now Showing",
+    poster: "https://placehold.co/80x120?text=Avengers",
+  },
+  {
+    id: 2,
+    title: "Avatar 2",
+    genre: "Sci-Fi",
+    duration: "3h 12m",
+    language: "English",
+    status: "Now Showing",
+    poster: "https://placehold.co/80x120?text=Avatar",
+  },
+  {
+    id: 3,
+    title: "Kalki 2898 AD",
+    genre: "Action",
+    duration: "2h 55m",
+    language: "Hindi",
+    status: "Upcoming",
+    poster: "https://placehold.co/80x120?text=Kalki",
+  },
+  {
+    id: 4,
+    title: "Pushpa 2",
+    genre: "Action",
+    duration: "2h 48m",
+    language: "Hindi",
+    status: "Upcoming",
+    poster: "https://placehold.co/80x120?text=Pushpa",
+  },
+];
