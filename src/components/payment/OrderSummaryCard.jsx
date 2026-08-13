@@ -1,4 +1,4 @@
-const OrderSummaryCard = ({ paymentData }) => {
+const OrderSummaryCard = ({ booking }) => {
   return (
     <div
       className="
@@ -16,8 +16,8 @@ const OrderSummaryCard = ({ paymentData }) => {
         {/* Poster */}
 
         <img
-          src={paymentData.poster}
-          alt={paymentData.movieTitle}
+          src={booking.poster}
+          alt={booking.movieTitle}
           className="
             h-34
             w-22
@@ -33,15 +33,15 @@ const OrderSummaryCard = ({ paymentData }) => {
         <div className="flex flex-col justify-center">
 
           <h2 className="text-[18px] font-semibold text-white leading-tight">
-            {paymentData.movieTitle}
+            {booking.movieTitle}
           </h2>
 
           <p className="mt-3 text-[14px] text-[#8F95B2]">
-            {paymentData.theatre}
+            {booking.theatre}
           </p>
 
           <p className="mt-1 text-[14px] text-[#8F95B2]">
-            {paymentData.showDate} · {paymentData.showTime}
+            {booking.showDate} · {booking.showTime}
           </p>
 
         </div>
@@ -63,7 +63,7 @@ const OrderSummaryCard = ({ paymentData }) => {
                 </span>
 
                 <span className="text-[14px] font-medium text-white">
-                    {paymentData.seats.join(", ")}
+                    {booking.seats.join(", ")}
                 </span>
 
             </div>
@@ -73,12 +73,12 @@ const OrderSummaryCard = ({ paymentData }) => {
             <div className="flex items-center justify-between">
 
                 <span className="text-[14px] text-[#8F95B2]">
-                    {paymentData.seats.length} × ${paymentData.pricePerSeat}
+                    {booking.seats.length} × ${booking.pricePerSeat}
                 </span>
 
                 <span className="text-[14px] text-white">
                     $
-                    {(paymentData.pricePerSeat * paymentData.seats.length).toFixed(2)}
+                    {(booking.pricePerSeat * booking.seats.length).toFixed(2)}
                 </span>
 
             </div>
@@ -92,7 +92,7 @@ const OrderSummaryCard = ({ paymentData }) => {
                 </span>
 
                 <span className="text-[14px] text-[#8F95B2]">
-                    ${paymentData.serviceFee.toFixed(2)}
+                    ${booking.serviceFee.toFixed(2)}
                 </span>
 
             </div>
@@ -110,7 +110,7 @@ const OrderSummaryCard = ({ paymentData }) => {
                 </span>
 
                 <span className="text-[16px] font-bold text-[#D4A12A]">
-                    ${paymentData.total.toFixed(2)}
+                    ${booking.total.toFixed(2)}
                 </span>
 
             </div>

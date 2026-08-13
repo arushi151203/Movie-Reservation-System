@@ -4,7 +4,7 @@ import dotenv from "dotenv";
 import connectDB from "./config/db.js";
 import theatreRoutes from "./routes/theatreRoutes.js";
 import showtimeRoutes from "./routes/showtimeRoutes.js";
-
+import bookingRoutes from "./routes/bookingRoutes.js";
 dotenv.config();
 
 const app = express();
@@ -19,6 +19,8 @@ app.use(express.json());
 // API Routes
 app.use("/api/theatres", theatreRoutes);
 app.use("/api/showtimes", showtimeRoutes);
+
+app.use("/api/bookings", bookingRoutes);
 
 // Health Check Endpoint
 app.get("/api/health", (req, res) => {

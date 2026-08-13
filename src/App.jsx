@@ -59,6 +59,15 @@ export default function App() {
           />
 
           <Route
+            path="/order-summary"
+            element={
+              <Layout>
+                <OrderSummaryPage />
+              </Layout>
+            }
+          />
+          
+          <Route
             path="/order-summary/:bookingId"
             element={
               <Layout>

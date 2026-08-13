@@ -1,4 +1,4 @@
-const BookingReferenceCard = ({ paymentData }) => {
+const BookingReferenceCard = ({ booking }) => {
   return (
     <div
       className="
@@ -19,7 +19,7 @@ const BookingReferenceCard = ({ paymentData }) => {
         </p>
 
         <h2 className="mt-3 text-[28px] font-semibold tracking-[0.18em] text-[#D4A12A]">
-          {paymentData.bookingReference}
+          {booking.bookingReference}
         </h2>
 
       </div>
@@ -32,27 +32,27 @@ const BookingReferenceCard = ({ paymentData }) => {
 
         <InfoRow
           label="Movie"
-          value={paymentData.movieTitle}
+          value={booking.movieTitle}
         />
 
         <InfoRow
           label="Theatre"
-          value={paymentData.theatre}
+          value={booking.theatre}
         />
 
         <InfoRow
           label="Date"
-          value={paymentData.showDate}
+          value={booking.showDate}
         />
 
         <InfoRow
           label="Time"
-          value={paymentData.showTime}
+          value={booking.showTime}
         />
 
         <InfoRow
           label="Seats"
-          value={paymentData.seats.join(", ")}
+          value={booking.seats?.join(", ")}
         />
 
       </div>
@@ -65,12 +65,12 @@ const BookingReferenceCard = ({ paymentData }) => {
 
         <InfoRow
           label="Subtotal"
-          value={`$${paymentData.subtotal.toFixed(2)}`}
+          value={`$${Number(booking.subtotal || 0).toFixed(2)}`}
         />
 
         <InfoRow
           label="Service Fee"
-          value={`$${paymentData.serviceFee.toFixed(2)}`}
+          value={`$${Number(booking.serviceFee || 0).toFixed(2)}`}
         />
 
       </div>
@@ -86,7 +86,7 @@ const BookingReferenceCard = ({ paymentData }) => {
         </span>
 
         <span className="text-[16px] font-bold text-[#D4A12A]">
-          ${paymentData.total.toFixed(2)}
+          ${Number(booking.total || 0).toFixed(2)}
         </span>
 
       </div>

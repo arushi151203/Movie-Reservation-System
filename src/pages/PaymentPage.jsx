@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { confirmBooking, getBooking } from "../services/bookingService";
 import PaymentForm from "../components/payment/PaymentForm";
 import PaymentCard from "../components/payment/PaymentCard";
 import PaymentTimer from "../components/payment/PaymentTimer";
-import paymentData from "../data/paymentData";
 
 const PaymentPage = () => {
 
@@ -25,18 +25,59 @@ const PaymentPage = () => {
     }));
   };
 
-  const handlePayment = () => {
-    sessionStorage.removeItem("bookingExpiry");
-    if (
-      !formData.cardNumber.trim() ||
-      !formData.cardHolder.trim() ||
-      !formData.expiry.trim() ||
-      !formData.cvv.trim()
-    ) {
-      alert("Please fill in all payment details.");
+  const [booking, setBooking] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const loadBooking = async () => {
+      try {
+        console.log("Fetching payment booking:", bookingId);
+
+        const response = await getBooking(bookingId);
+
+        console.log("Payment booking:", response);
+
+        setBooking(response.booking);
+
+      } catch (error) {
+        console.error("Failed to load booking:", error);
+        setError(error.message || "Unable to load booking.");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    if (bookingId) {
+      loadBooking();
+    }
+  }, [bookingId]);
+
+  const [processing, setProcessing] = useState(false);
+  const [error, setError] = useState("");
+
+  const handlePayment = async () => {
+    const { cardNumber, cardHolder, expiry, cvv } = formData;
+
+    if (!cardNumber || !cardHolder || !expiry || !cvv) {
+      setError("Please fill in all payment details.");
       return;
     }
-    navigate(`/booking-confirmed/${bookingId}`);
+
+    try {
+      setProcessing(true);
+      setError("");
+
+      const confirmedBooking = await confirmBooking(bookingId);
+      console.log("Booking confirmed:", confirmedBooking);
+
+      navigate(`/booking-confirmed/${bookingId}`);
+
+    } catch (error) {
+      console.error("Payment confirmation failed:", error);
+      setError(error.message || "Payment failed. Please try again.");
+    } finally {
+      setProcessing(false);
+    }
   };
 
   return (
@@ -78,8 +119,15 @@ const PaymentPage = () => {
             handleChange={handleChange}
           />
 
+          {error && (
+            <p className="mt-4 text-center text-sm text-red-400">
+              {error}
+            </p>
+         )}
+
           <button
             onClick={handlePayment}
+            disabled={processing}
             className="
               mt-4
               h-14
@@ -92,7 +140,7 @@ const PaymentPage = () => {
               transition
               hover:bg-[#E3B23F]"
           >
-            Pay ${paymentData.total.toFixed(2)} & Confirm
+            {processing ? "Processing..." : `Pay $${Number(booking?.total || 0).toFixed(2)} & Confirm`}
           </button>
 
       </div>

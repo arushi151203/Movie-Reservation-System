@@ -48,7 +48,10 @@ export default function SeatSelectionPage() {
   const handleContinue = () => {
     if (selectedSeats.length === 0) return;
 
-    navigate("/order-summary/123", {
+    console.log("Movie before booking:", movie);
+    console.log("Movie poster:", movie.poster);
+
+    navigate("/order-summary", {
       state: {
         movie,
         selectedSeats,
