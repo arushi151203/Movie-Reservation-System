@@ -1,0 +1,55 @@
+.navbar{
+    height:64px;
+    padding:0 42px;
+    background:#080811;
+    border-bottom:1px solid #222336;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:20px;
+    font-weight:700;
+    letter-spacing:1px;
+}
+
+.gold{
+    color:#d4a73b;
+}
+
+.nav-links{
+    display:flex;
+    gap:32px;
+}
+
+.nav-links a{
+    color:#8587a7;
+    text-decoration:none;
+    font-size:16px;
+}
+
+.active{
+    color:#d4a73b !important;
+}
+
+.user-section{
+    display:flex;
+    align-items:center;
+    gap:22px;
+}
+
+.user-info h4{
+    margin:0;
+    font-size:16px;
+}
+
+.user-info span{
+    font-size:12px;
+    color:#888;
+}
+
+.logout-btn{
+    font-size:14px;
+}

@@ -1,0 +1,100 @@
+.dialog-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.75);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    z-index:999;
+}
+
+.dialog-box{
+    width:360px;
+
+    background:#151621;
+
+    border:1px solid #2d2e42;
+
+    border-radius:16px;
+
+    padding:28px;
+
+    text-align:center;
+
+    animation:popup .25s ease;
+}
+
+@keyframes popup{
+    from{
+        transform:scale(.9);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+.dialog-box h2{
+    margin:0;
+    color:white;
+    font-size:24px;
+}
+
+.dialog-text{
+    margin-top:18px;
+    color:#a0a2b9;
+    font-size:15px;
+}
+
+.movie-name{
+    color:#d4a73b;
+    margin:14px 0;
+    font-size:22px;
+}
+
+.warning-text{
+    color:#ffb347;
+    font-size:14px;
+    margin-bottom:24px;
+}
+
+.dialog-buttons{
+    display:flex;
+    gap:12px;
+}
+
+.dialog-buttons button{
+    flex:1;
+    padding:12px;
+
+    border:none;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    font-size:14px;
+
+    transition:.25s;
+}
+
+.keep-btn{
+    background:#2b2d42;
+    color:white;
+}
+
+.keep-btn:hover{
+    background:#3a3d57;
+}
+
+.danger{
+    background:#d9534f;
+    color:white;
+}
+
+.danger:hover{
+    background:#c9302c;
+}
